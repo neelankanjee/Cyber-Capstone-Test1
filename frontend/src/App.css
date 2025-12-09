@@ -1,0 +1,382 @@
+/* ========== BASE APP LAYOUT ========== */
+.app-root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* This may still be used elsewhere; leaving it as-is */
+.center-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+/* Make this fill the viewport and center the card */
+.card-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+/* The actual card gets the fixed width (login/register views) */
+.auth-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 32px 28px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-overline {
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--accent);
+}
+
+.auth-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-main);
+}
+
+.auth-subtitle {
+  margin: 6px 0 18px;
+  font-size: .9rem;
+  color: var(--text-muted);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.form-field input {
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  padding: 10px 12px;
+  font-size: .9rem;
+  background: var(--input-bg);
+  color: var(--text-main);
+}
+
+.form-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-hover);
+  outline: none;
+}
+
+.mfa-input {
+  width: 100%;
+  padding: 12px;
+  font-size: 1.2rem;
+  text-align: center;
+  letter-spacing: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--input-bg);
+  color: var(--text-main);
+}
+
+.primary-btn {
+  margin-top: 10px;
+  padding: 10px 0;
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: .95rem;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  background: var(--accent-hover);
+}
+
+.error-box {
+  background: #ef4444;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: .85rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.helper-text {
+  text-align: center;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: .75rem;
+}
+
+.theme-toggle-container {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 1.5rem;
+}
+
+.theme-toggle {
+  padding: .45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: .9rem;
+}
+
+.theme-toggle:hover {
+  background: var(--accent-hover);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* ============================
+   PASSWORD GENERATOR STYLES
+   ============================ */
+
+.auth-card-dashboard {
+  text-align: center;
+  /* Widen the dashboard card so the two columns fit comfortably */
+  max-width: 960px;
+  width: 100%;
+}
+
+.auth-card-dashboard .auth-subtitle {
+  margin-bottom: 24px;
+}
+
+.pwgen {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+/* When inside dashboard, let the generator fill its grid column */
+.auth-card-dashboard .pwgen {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.pwgen-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.pwgen-subtitle {
+  margin: 0 0 16px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.pwgen-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pwgen-field span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.pwgen-field input[type="number"] {
+  width: 120px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  padding: 8px 10px;
+  background: var(--input-bg);
+  color: var(--text-main);
+}
+
+.pwgen-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.pwgen-checkbox input {
+  accent-color: var(--accent);
+}
+
+.pwgen-error {
+  margin: 6px 0 10px;
+  font-size: 0.8rem;
+  color: #fecaca;
+  background: #7f1d1d;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.pwgen-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.pwgen-copy {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.pwgen-copy:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pwgen-output {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pwgen-output-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.pwgen-output-box {
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  padding: 8px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  word-break: break-all;
+}
+
+.pwgen-placeholder {
+  color: var(--text-muted);
+}
+
+/* CAP LOCK WARNING */
+.caps-warning {
+  margin-top: -6px;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #facc15;
+}
+
+/* ===========================================
+   FINAL POLISH (VISUAL IMPROVEMENT ONLY)
+   =========================================== */
+
+.app-root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-wrapper {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-card {
+  box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+  border-radius: 18px;
+  padding: 36px 32px;
+}
+
+.auth-title {
+  font-size: 2rem;
+}
+
+.auth-subtitle {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* ============================
+   VAULT PANEL (new styles)
+   ============================ */
+
+.vault-grid { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 920px) { .vault-grid { grid-template-columns: 1fr; } }
+
+.vault { display: grid; gap: 12px; text-align: left; }
+.vault-toolbar { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; }
+.vault-input {
+  width: 100%; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--border-subtle); background: var(--input-bg); color: var(--text-main);
+}
+
+.vault-table-wrap { overflow: auto; border: 1px solid var(--border-subtle); border-radius: 12px; }
+.vault-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.vault-table th, .vault-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; }
+.vault-table th { text-align: left; opacity: 0.9; font-weight: 600; }
+.vault-id { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; opacity: 0.9; }
+.vault-meta .mono.small { font-size: 0.85rem; word-break: break-word; }
+.vault-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+.vault-output {
+  display: flex; gap: 8px; align-items: center;
+  padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,0.03);
+}
+
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+.small { font-size: 0.85rem; }
+.muted { opacity: 0.75; }
+.error { color: #ff6b6b; }
+
+.btn { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-subtle); background: transparent; color: inherit; cursor: pointer; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-primary { background: #4f7cff; border-color: #4f7cff; color: white; }
+.btn-danger { background: #ff3b3b; border-color: #ff3b3b; color: white; }
